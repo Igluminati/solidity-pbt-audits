@@ -41,8 +41,8 @@ Adapt names: `claimed` ≈ `released`, `getUnclaimed` ≈ `releasable`, cliff vi
 ## Status
 
 - [x] Selected / forked / cloned
-- [ ] Submodules + `forge test` green
-- [ ] Handler + `invariant_*` added on fork
-- [ ] Finding / clean
-- [ ] Disclosed (if finding)
-- [ ] Writeup under `findings/` (if finding)
+- [x] Submodules + `forge test` green
+- [x] Handler + `invariant_*` added on fork (`test/fuzz/VestInvariants.t.sol`)
+- [x] Finding: revoke-after-cliff accelerates full amount (see `findings/2026-09-04-solvest-revoke-clawback/`)
+- [ ] Disclosed to author
+- [ ] Writeup published after disclosure
