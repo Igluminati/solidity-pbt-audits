@@ -23,8 +23,9 @@ Yes — a vulnerability / audit research repo can and should exist. Keep **live 
 1. Read [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md) (first hunt walkthrough)
 2. Read [docs/PIPELINE.md](docs/PIPELINE.md) and [docs/DISCLOSURE.md](docs/DISCLOSURE.md)
 3. Use [checklists/VESTING.md](checklists/VESTING.md) on a target
-4. First target: [targets/solvest.md](targets/solvest.md) — fork at [Igluminati/solvest](https://github.com/Igluminati/solvest)
-5. Log work under [findings/](findings/) (draft private; publish when safe)
+4. Active Tier A target: [targets/yearn-vesting-escrow.md](targets/yearn-vesting-escrow.md) — fork [Igluminati/yearn-vesting-escrow](https://github.com/Igluminati/yearn-vesting-escrow)
+5. Practice target: [targets/solvest.md](targets/solvest.md)
+6. Log work under [findings/](findings/) (draft private; publish when safe)
 
 ## Repo layout
 
