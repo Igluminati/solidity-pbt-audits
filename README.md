@@ -20,10 +20,10 @@ Yes — a vulnerability / audit research repo can and should exist. Keep **live 
 
 ## Quick start
 
-1. Read [docs/PIPELINE.md](docs/PIPELINE.md)
-2. Read [docs/DISCLOSURE.md](docs/DISCLOSURE.md)
+1. Read [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md) (first hunt walkthrough)
+2. Read [docs/PIPELINE.md](docs/PIPELINE.md) and [docs/DISCLOSURE.md](docs/DISCLOSURE.md)
 3. Use [checklists/VESTING.md](checklists/VESTING.md) on a target
-4. Copy [templates/vesting-foundry](templates/vesting-foundry) into a private fork and adapt handlers
+4. First target: [targets/solvest.md](targets/solvest.md) — fork at [Igluminati/solvest](https://github.com/Igluminati/solvest)
 5. Log work under [findings/](findings/) (draft private; publish when safe)
 
 ## Repo layout
