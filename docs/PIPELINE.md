@@ -65,12 +65,13 @@ Mutate the target (or a known-buggy copy) and confirm your suite would catch the
 
 ### 7. Triage
 
-| Question | Action |
-|----------|--------|
-| Reproducible? | Minimal PoC test |
-| Severity? | steal / freeze / DoS / grief / informational |
-| Intentional? | Check comments, docs, known tradeoffs |
-| Live funds? | Follow `docs/DISCLOSURE.md` strictly |
+Full gate sequence: **[docs/TRIAGE.md](TRIAGE.md)** — reproduce, check the harness, validate the
+invariant, minimise, price the preconditions, test intent, name the impact class, check whether
+the code is deployed, then assign severity and route.
+
+Two gates that are easy to skip and expensive to get wrong: **is my harness lying** (before
+believing any violation), and **"requires a privileged caller" is a severity input, not a
+discard**.
 
 ### 8. Fix on Git?
 

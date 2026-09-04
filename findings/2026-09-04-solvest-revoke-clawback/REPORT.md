@@ -4,7 +4,7 @@
 **Project:** MerlinEgalite/solvest  
 **Repo / commit:** https://github.com/MerlinEgalite/solvest (fork: Igluminati/solvest)  
 **Class:** vesting  
-**Severity:** Medium (logic / economic) — “revoke” accelerates full remaining `total` instead of locking unvested  
+**Severity:** Medium as a library defect — mis-routing of unvested principal affecting the grantor, requiring an `owner` or `manager` call, on code with no deployment record in the repo. **High if deployed with an untrusted manager.** Urgency low. (Triaged per `docs/TRIAGE.md`; gate sheet below.)  
 **Bounty / contact:** none found — GitHub issue / author  
 **Date found:** 2026-09-04  
 
@@ -35,9 +35,15 @@ On fork: `test/RevokeCheck.t.sol`
 
 ## Impact
 
-- Owner/manager “revoke” on an unprotected plan **unlocks** remaining tokens early instead of cancelling unvested.
-- Integrators expecting Maker-style clawback can permanently over-pay beneficiaries.
-- If a manager is trusted to cancel, they can instead accelerate.
+Strongest framing: **a `manager` whose only intended power is to cancel a vesting can instead force it to pay out in full.** That is privilege escalation inside the role, not merely a maths error.
+
+- `revoke` on an unprotected plan **unlocks** the remaining tokens instead of clawing back unvested.
+- The grantor/treasury loses the claw-back it was promised; the beneficiary gains the remainder. Cost to the actor is gas only.
+- Impact class is **mis-routing**, not theft — no third party steals, but value reaches the wrong legitimate party.
+- An honest owner calling `revoke()` to cancel silently causes the opposite outcome, so this is also an operational footgun with a fund-loss consequence.
+- Integrators expecting Maker-style claw-back will over-pay beneficiaries.
+
+No `deployments/` directory or contract address appears in the repo, so this is treated as a library defect rather than a live incident. Verify before claiming otherwise.
 
 Note: existing unit test `testRevokeAfterCliffAndBeforeEnd` expects `getAccrued(oldEnd, start, newEnd, total)` which always equals `total` when `oldEnd >= newEnd`, so it **locks in** the buggy behaviour.
 
