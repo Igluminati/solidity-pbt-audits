@@ -39,9 +39,21 @@ Five defects, all Low or Informational:
    schedules. Informational.
 5. **No zero-address check on `_beneficiary`.** Informational.
 
-## Contribution plan
+## Contributions filed (2026-09-05)
 
-One PR carrying 2, 3 and 4 with regression tests — small and obviously correct.
-Separately an issue for 1 asking the author to confirm intended cliff
-semantics, since the fix is either a doc change or a breaking behaviour change
-and that is the maintainer's call, not mine.
+- **PR [#107](https://github.com/AbdelStark/token-vesting-contracts/pull/107)** —
+  defects 2, 3 and 4, with `test/foundry/Regressions.t.sol` covering all three.
+  +77/-18 across 2 files, mergeable. CI sits at `action_required` because
+  first-time fork contributions need maintainer approval to run workflows.
+- **Issue [#108](https://github.com/AbdelStark/token-vesting-contracts/issues/108)** —
+  defect 1, framed as a question. The fix is either a doc change or a breaking
+  behaviour change, and that is the maintainer's call.
+
+Both went public rather than through `SECURITY.md`, because nothing here is
+exploitable and their policy covers vulnerabilities. Said so explicitly in the
+PR so it does not look like a bypass.
+
+Verification before filing: all four regression tests pass; the invariant
+campaign goes 6/6 on the patched contract, including the view invariant that
+failed beforehand; and no pre-existing test asserted any of the three old
+behaviours, so the JS suite should be unaffected.
