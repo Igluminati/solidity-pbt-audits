@@ -9,7 +9,7 @@ Every judgment cell is deliberately blank. Fill them yourself.
 > `[AI-suggested]` and re-derive before you trust it.
 
 - **Repo:** https://github.com/yearn/yearn-vesting-escrow · fork `Igluminati/yearn-vesting-escrow`
-- **Local:** `~/Desktop/yearn-vesting-escrow` · clone HEAD `85bed1e`
+- **Local:** `~/Projects/yearn-vesting-escrow` · clone HEAD `85bed1e`
 - **Version to audit:** v0.4.0, frozen mainnet sources `792c21b` (README) — pin this, not `master`
 - **Language:** Vyper 0.4.3 · tests are Python + Titanoboa (`pytest`), **not** Foundry
 - **Deployed:** Ethereum mainnet · README states **no independent audit**
@@ -18,7 +18,7 @@ Every judgment cell is deliberately blank. Fill them yourself.
 - **Differential oracle:** ______ (v0.3.x of this repo? Curve vesting escrow? decide and record)
 
 ```sh
-cd ~/Desktop/yearn-vesting-escrow
+cd ~/Projects/yearn-vesting-escrow
 uv sync --locked
 uv run --locked vesting-escrow-compile
 uv run --locked pytest

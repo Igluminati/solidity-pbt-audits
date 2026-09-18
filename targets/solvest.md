@@ -2,7 +2,7 @@
 
 - **Upstream:** https://github.com/MerlinEgalite/solvest
 - **Fork:** https://github.com/Igluminati/solvest
-- **Local:** `~/Desktop/solvest`
+- **Local:** `~/Projects/solvest`
 - **Class:** vesting (Maker dss-vest inspired)
 - **Stack:** Foundry
 - **Commit under test:** (fill after `git rev-parse HEAD` on fork)

@@ -10,7 +10,7 @@ cd ~/Desktop/solidity-pbt-audits
 ## 1. Target fork (where you actually fuzz)
 
 ```bash
-cd ~/Desktop/solvest          # already forked → Igluminati/solvest
+cd ~/Projects/solvest          # already forked → Igluminati/solvest
 git submodule update --init --recursive
 forge test
 ```

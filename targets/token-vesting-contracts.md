@@ -8,10 +8,10 @@
 | Tooling | Foundry (one empty test) + Hardhat/JS (real coverage) |
 | Reach | 203 stars, 141 forks, npm `erc20-token-vesting` |
 | Prior audit | Hacken, `audits/hacken_audit_report.pdf` |
-| Status | **Reviewed 2026-09-05. Core accounting sound. 5 Low/Informational defects.** |
+| Status | **2026-09-18: Medium revoke clawback DoS (blacklist). Prior 2026-09-05: core accounting sound + 5 Low/Info.** |
 
 Full session: [`worksheets/token-vesting-contracts.md`](../worksheets/token-vesting-contracts.md).
-Evidence: [`findings/2026-09-05-token-vesting-contracts/`](../findings/2026-09-05-token-vesting-contracts/).
+Evidence: [`findings/2026-09-18-token-vesting-revoke-clawback-dos/`](../findings/2026-09-18-token-vesting-revoke-clawback-dos/), [`findings/2026-09-05-token-vesting-contracts/`](../findings/2026-09-05-token-vesting-contracts/).
 
 ## Scope
 
@@ -21,11 +21,13 @@ revoke a schedule flagged `revocable` and withdraw anything not committed.
 
 ## Result
 
-No exploitable vulnerability. Invariant campaign of 6,400 calls left solvency,
-aggregate reconciliation, `released <= amountTotal` and token conservation
-intact.
+**2026-09-18 Medium:** `revoke` clawback DoS when vested payout fails (e.g. USDC blacklist). See [`findings/2026-09-18-token-vesting-revoke-clawback-dos/`](../findings/2026-09-18-token-vesting-revoke-clawback-dos/).
 
-Five defects, all Low or Informational:
+Prior 2026-09-05 invariant campaign of 6,400 calls left solvency, aggregate
+reconciliation, `released <= amountTotal` and token conservation intact (did not
+cover failing ERC20 transfers).
+
+Five older defects, all Low or Informational:
 
 1. **`duration` is measured from the cliff, not from `start`** — a "6 month
    cliff, 12 month duration" grant pays 506.85/1000 at month 12 and completes

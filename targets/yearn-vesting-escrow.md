@@ -2,7 +2,7 @@
 
 - **Upstream:** https://github.com/yearn/yearn-vesting-escrow
 - **Fork:** https://github.com/Igluminati/yearn-vesting-escrow
-- **Local:** `~/Desktop/yearn-vesting-escrow`
+- **Local:** `~/Projects/yearn-vesting-escrow`
 - **Class:** vesting (Yearn escrow + ERC-4626 variant)
 - **Language:** **Vyper 0.4.3** (not Solidity) — tests via Titanoboa / `pytest`
 - **Commit under test:** start from tagged **v0.4.0** / frozen mainnet sources `792c21b` (see README); local clone HEAD may be newer on `master`
@@ -18,7 +18,7 @@ High-signal brand + real mainnet deploy + cliffs/revoke + explicit architecture 
 Your Foundry invariant harness does **not** drop in unchanged. Port the **same properties** into `tests/` (Python/Titanoboa). Solvency + cliff + revoke clawback ideas still apply.
 
 ```sh
-cd ~/Desktop/yearn-vesting-escrow
+cd ~/Projects/yearn-vesting-escrow
 uv sync --locked
 uv run --locked pytest
 ```
@@ -66,8 +66,17 @@ Start with **Simple** only; add 4626 later.
 ## Status
 
 - [x] Selected / forked / cloned
-- [ ] Pin v0.4.0 / `792c21b` and run `pytest`
-- [ ] Property tests on Simple escrow (cliff, revoke clawback, access)
-- [ ] Optional: ERC-4626 principal vs yield invariants
-- [ ] Finding / clean
-- [ ] Disclosed (if finding)
+- [x] Local `pytest` functional: 84 passed (2026-09-17)
+- [x] Hypothesis Simple revoke/claim conservation: **PASS 200 examples**
+- [x] Focused hunt (revoke / claim / principal-yield / permissionless) — **clean** on v0.4.0 / `85bed1e` (2026-09-17). Invariant PoCs: `/tmp/yearn-hunt/test_hunt_invariants.py` (4 passed). Session notes from [Hunt Yearn revoke](35b4c720-394b-4886-86d9-3c726f22e619).
+- [x] Finding / clean → **clean** (no fund-theft or routing bug on supported tokens / proportional ERC-4626 mocks)
+- [ ] Optional deeper: adversarial non-monotonic vaults (deployment-policy territory)
+- [ ] Disclosed — N/A (no finding)
+
+### Bounty note (private)
+
+Factory/impl addresses from README were **not** on Yearn’s published Immunefi/Sherlock in-scope lists at hunt time (V3 vaults/strategies are). Still: any future fund bug → private disclosure only; no public PoC/PR.
+
+### Ruled out (do not re-litigate without new angle)
+
+Solvest-style `disabled_at` mutate-then-read · permissionless claim redirect · revoke sweeping vested · 4626 yield stealing principal (Mock/Rational) · `_payout_shares` overflow grief under `MAX_PRINCIPAL` · revoke `remaining==0` div-by-zero.

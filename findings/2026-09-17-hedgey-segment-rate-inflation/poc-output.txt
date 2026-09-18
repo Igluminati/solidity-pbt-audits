@@ -1,0 +1,18 @@
+WARNING: You are using a version of Node.js that is not supported, and it may work incorrectly, or not work at all. See https://hardhat.org/nodejs-versions
+
+
+
+
+  PoC: segment unlock inflation (TimelockLibrary)
+original rate 17000000000000000000
+plan1 amount/rate 100000000000000000000 1700000000000000000
+plan2 amount/rate 900000000000000000000 15517241379310344827
+rate sum 17217241379310344827
+control unlocked 765000000000000000000
+segmented unlocked 774775862068965517215
+extra 9775862068965517215
+    ✔ segmented plans unlock more than unsegmented twin at same timestamp (782ms)
+
+
+  1 passing (783ms)
+
